@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <base href="../web/">
+  <script>
+    window.nuiHandoverData = { coast: { name: 'Player', online: 84, slots: 128, news: [] } };
+  </script>
+  <title>coast_loading</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="boot">
+  <div id="background"></div>
+  <div id="shade"></div>
+  <div id="effect" hidden></div>
+  <div id="ui">
+    <header>
+      <div id="brand"></div>
+      <nav id="tabs"></nav>
+      <div id="links"></div>
+    </header>
+    <main id="view"><div id="sheet"></div></main>
+    <footer>
+      <div id="welcome">
+        <h1 id="hello"></h1>
+        <p id="tip"></p>
+      </div>
+      <div id="player" hidden></div>
+      <div id="slot">
+        <div id="load">
+          <b id="percent">0</b>
+          <span id="status"></span>
+        </div>
+        <button id="enter"></button>
+      </div>
+      <div id="track"><i id="bar"></i></div>
+    </footer>
+  </div>
+  <button id="show"></button>
+  <div id="zoom"></div>
+  <script src="../config.js"></script>
+  <script src="locales.js"></script>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const say = (t, d) => setTimeout(() => postMessage(d, '*'), t);
+    say(300, { eventName: 'startInitFunctionOrder' }); say(6000, { eventName: 'startDataFileEntries' }); say(16000, { eventName: 'performMapLoadFunction' });
+    let p = 0, t = 600;
+    while (p < .97) { p += .01 + Math.random() * .04; t += 350 + Math.random() * 1100; say(t, { eventName: 'loadProgress', loadFraction: Math.min(.97, p) }); }
+    say(t + 1500, { eventName: 'ready' });
+    new MutationObserver(() => { if (document.body.classList.contains('leave')) setTimeout(() => location.reload(), 1800); }).observe(document.body, { attributes: true });
+  </script>
+</body>
+</html>
