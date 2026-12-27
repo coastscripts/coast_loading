@@ -5,7 +5,7 @@ lua54 'yes'
 name 'coast_loading'
 author 'Coast Scripts'
 description 'Loading screen'
-version '1.0.0'
+version '1.0.1'
 
 client_script 'client.lua'
 server_script 'server.lua'

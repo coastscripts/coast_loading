@@ -1,13 +1,13 @@
 const Config = {
     ServerName: 'Coast Scripts',
-    Logo: '',
+    Logo: '', // 'img/logo.png' (put the file in web/img)
     Language: 'en',
     Accent: '#ff7a86',
     About: 'You write the story. The city does the rest.',
 
     Backgrounds: ['img/background.jpg'],
     BackgroundTime: 12,
-    Effect: 'none',
+    Effect: 'none', // 'none', 'snow', 'rain'
 
     PlayerName: true,
     PressToEnter: true,
